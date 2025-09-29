@@ -65,6 +65,17 @@ export function useAppearance() {
         applyTheme(mode);
     }, []);
 
+    const toggleTheme = useCallback(() => {
+        if (appearance === 'dark') {
+            updateAppearance('light');
+        } else if (appearance === 'light') {
+            updateAppearance('dark');
+        } else {
+            // If system, toggle to dark
+            updateAppearance('dark');
+        }
+    }, [appearance, updateAppearance]);
+
     useEffect(() => {
         const savedAppearance = localStorage.getItem(
             'appearance',
@@ -78,5 +89,5 @@ export function useAppearance() {
             );
     }, [updateAppearance]);
 
-    return { appearance, updateAppearance } as const;
+    return { appearance, updateAppearance, toggleTheme } as const;
 }
