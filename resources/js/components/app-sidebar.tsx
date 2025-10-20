@@ -13,7 +13,7 @@ import {
 import { dashboard } from '@/routes';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid, Users } from 'lucide-react';
+import { Folder, LayoutGrid, Users, Settings, UserPlus, Shield, BarChart3, FileText } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -24,8 +24,47 @@ const mainNavItems: NavItem[] = [
     },
     {
         title: 'Users',
-        href: 'https://github.com/aliifqh',
+        href: '#',
         icon: Users,
+        items: [
+            {
+                title: 'All Users',
+                href: '/users',
+                icon: Users,
+            },
+            {
+                title: 'Add User',
+                href: '/users/create',
+                icon: UserPlus,
+            },
+            {
+                title: 'Roles & Permissions',
+                href: '/users/roles',
+                icon: Shield,
+            },
+        ],
+    },
+    {
+        title: 'Reports',
+        href: '#',
+        icon: BarChart3,
+        items: [
+            {
+                title: 'Analytics',
+                href: '/reports/analytics',
+                icon: BarChart3,
+            },
+            {
+                title: 'Export Data',
+                href: '/reports/export',
+                icon: FileText,
+            },
+        ],
+    },
+    {
+        title: 'Settings',
+        href: '/settings',
+        icon: Settings,
     },
 ];
 
@@ -39,7 +78,7 @@ const footerNavItems: NavItem[] = [
 
 export function AppSidebar() {
     return (
-        <Sidebar collapsible="icon" variant="inset">
+        <Sidebar collapsible="icon" variant="floating">
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>
